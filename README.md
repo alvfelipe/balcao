@@ -2,7 +2,7 @@
 
 **Projeto demonstrativo de portfólio.** Cole a mensagem de um cliente e receba uma resposta pronta no tom da sua loja, com login, histórico por usuário e limite de uso.
 
-**Demonstração no ar:** https://balcao-delta-three.vercel.app (modo demonstração: respostas de modelo fixo, sem IA paga).
+**Demonstração no ar:** https://balcao-respostas.vercel.app (modo demonstração: respostas de modelo fixo, sem IA paga).
 
 *English version below.*
 
@@ -72,7 +72,7 @@ O código foi escrito com apoio de IA (Claude Code). Eu defini a arquitetura e a
 - **Prompt-injection hygiene:** the customer's message is delimited as data.
 - **Zero-config local mode:** guest cookie login, in-memory history and a clearly labeled template provider.
 
-**Live demo:** https://balcao-delta-three.vercel.app (demo mode: template replies, no paid AI).
+**Live demo:** https://balcao-respostas.vercel.app (demo mode: template replies, no paid AI).
 
 **Run it:** `npm install && npm run dev`, then click **Testar sem cadastro**. To use Supabase and Gemini, run the SQL migration, enable anonymous sign-ins and fill in `.env.local` from `.env.example`.
 
