@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Balcão: grafite de fim de expediente, papel de comanda e um âmbar de sinal. */
+:root {
+  --ink-0: #15171c;
+  --ink-1: #1d2027;
+  --ink-2: #2b2f39;
+  --ink-3: #3a3f4b;
+  --text: #ebe7df;
+  --muted: #a0a6b2;
+  --signal: #e8b04a;
+  --signal-ink: #2a1d05;
+  --paper: #efe8da;
+  --paper-line: #d9cfbb;
+  --paper-ink: #2b2620;
+  --danger: #ee8a77;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink-0: var(--ink-0);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-paper-ink: var(--paper-ink);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--ink-0);
+  color: var(--text);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-feature-settings: "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* A comanda: papel com picote em zigue-zague na base. */
+.ticket {
+  background: var(--paper);
+  color: var(--paper-ink);
+  --tooth: 9px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x,
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat;
+  padding-bottom: calc(var(--tooth) + 1.5rem);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.7);
+}
+
+.ticket-rule {
+  border-top: 1px dashed var(--paper-line);
+}
+
+/* A resposta "sai da impressora" uma vez, quando chega. */
+@keyframes print-out {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+.ticket-print {
+  animation: print-out 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pulse-line {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.printing-line {
+  animation: pulse-line 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-print,
+  .printing-line {
+    animation: none;
+  }
+}
