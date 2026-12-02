@@ -1,11 +1,23 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+/** Há algum cookie de sessão? Checagem otimista: a validação de verdade fica no servidor. */
+function hasSessionCookie(request: NextRequest) {
+  return request.cookies
+    .getAll()
+    .some(({ name }) => name === "balcao_demo" || (name.startsWith("sb-") && name.includes("auth-token")));
+}
+
 /**
- * Renova a sessão do Supabase a cada navegação, para o token não vencer entre páginas.
- * É só manutenção de sessão: a autorização de verdade acontece nas rotas e no banco (RLS).
+ * 1. Sem cookie de sessão, a página inicial já redireciona para o login (sem tela vazia).
+ * 2. Renova a sessão do Supabase a cada navegação, para o token não vencer entre páginas.
+ * A autorização de verdade acontece nas rotas e no banco (RLS).
  */
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/" && !hasSessionCookie(request)) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return NextResponse.next();
