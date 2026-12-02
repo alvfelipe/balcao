@@ -18,7 +18,9 @@ export const config = {
   /** Respostas permitidas por usuário a cada 24 horas. */
   dailyLimit: positiveInt(process.env.DAILY_REPLY_LIMIT, 10),
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
-  supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+  /** Chave pública do Supabase. A integração da Vercel usa o nome PUBLISHABLE_KEY; o painel antigo, ANON_KEY. */
+  supabaseAnonKey:
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
 } as const;
 
 /** Sem Supabase configurado, o app usa login de demonstração e memória local. */

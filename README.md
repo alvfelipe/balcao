@@ -35,7 +35,7 @@ Abra http://localhost:3000 e clique em **Testar sem cadastro**.
 
 1. Crie um projeto no Supabase e rode `supabase/migrations/0001_replies.sql` no SQL Editor.
 2. Em *Authentication → Sign In / Providers*, ative **Anonymous sign-ins** (para o botão "Testar sem cadastro").
-3. Preencha `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `AI_PROVIDER=gemini` e `GEMINI_API_KEY` no `.env.local` (ou nas variáveis de ambiente da Vercel).
+3. Preencha `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `AI_PROVIDER=gemini` e `GEMINI_API_KEY` no `.env.local` (ou nas variáveis de ambiente da Vercel).
 
 ## Testes
 
@@ -49,6 +49,7 @@ npm run build
 
 - A checagem do limite e a gravação não são atômicas: duas requisições simultâneas do mesmo usuário podem passar juntas da última vaga. Para produção, mover a regra para uma função no banco.
 - O modo local guarda o histórico na memória do processo. Ele serve para demonstração, não para produção.
+- O plano grátis do Supabase pausa projetos parados há 1 semana. Um cron diário da Vercel (`vercel.json` → `/api/keepalive`) faz uma consulta mínima para evitar a pausa.
 - Contas sem cadastro podem ser recriadas. O teto diário global e o limite de criação por IP do Supabase seguram o custo.
 
 ## Como foi feito
