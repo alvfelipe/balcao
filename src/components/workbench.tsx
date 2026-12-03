@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { UsageStatus } from "@/lib/rate-limit";
+import { formatDateTime } from "@/lib/format";
 import { LIMITS, TONES, type Tone } from "@/lib/reply";
 import type { SavedReply } from "@/lib/store";
 import { Ticket } from "./ticket";
@@ -200,7 +201,7 @@ export function Workbench({
                   className="grid w-full gap-1 px-2 py-3 text-left transition-colors hover:bg-ink-1 aria-[current=true]:bg-ink-1 sm:grid-cols-[9rem_6rem_minmax(0,1fr)] sm:gap-4"
                 >
                   <time dateTime={item.createdAt} className="text-sm tabular-nums text-muted">
-                    {formatDate(item.createdAt)}
+                    {formatDateTime(item.createdAt)}
                   </time>
                   <span className="text-sm text-muted">{TONES[item.tone].label}</span>
                   <span className="truncate">{item.customerMessage}</span>
@@ -214,8 +215,3 @@ export function Workbench({
   );
 }
 
-export function formatDate(iso: string) {
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}

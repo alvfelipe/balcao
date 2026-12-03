@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatTime } from "@/lib/format";
 import { TONES } from "@/lib/reply";
 import type { SavedReply } from "@/lib/store";
 
@@ -58,10 +59,7 @@ export function Ticket({
       <header className="flex items-baseline justify-between gap-4 font-mono text-xs text-paper-ink/70">
         <span>Resposta em tom {TONES[reply.tone].label.toLowerCase()}</span>
         <time dateTime={reply.createdAt}>
-          {new Date(reply.createdAt).toLocaleTimeString("pt-BR", {
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
+          {formatTime(reply.createdAt)}
         </time>
       </header>
 

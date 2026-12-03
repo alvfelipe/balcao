@@ -1,12 +1,11 @@
+import { formatTime } from "@/lib/format";
 import type { UsageStatus } from "@/lib/rate-limit";
 
 /** Quantas respostas ainda cabem nas últimas 24 h, em segmentos. */
 export function UsageMeter({ usage }: { usage: UsageStatus }) {
   const segments = Math.min(usage.limit, 20);
   const filled = Math.round((usage.remaining / usage.limit) * segments);
-  const resetTime = usage.resetsAt
-    ? new Date(usage.resetsAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
-    : null;
+  const resetTime = usage.resetsAt ? formatTime(usage.resetsAt) : null;
 
   return (
     <div className="grid gap-1.5 text-sm sm:justify-items-end">
