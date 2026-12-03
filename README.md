@@ -4,6 +4,8 @@
 
 **Demonstração no ar:** https://balcao-respostas.vercel.app (modo demonstração: respostas de modelo fixo, sem IA paga).
 
+![Fluxo do Balcão: entrar sem cadastro, colar a mensagem, escolher o tom e receber a resposta; o histórico cresce e o contador de uso diminui](docs/demo.gif)
+
 *English version below.*
 
 ## O que este projeto mostra
